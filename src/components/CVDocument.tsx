@@ -1,273 +1,193 @@
 import React from 'react';
-import { Page, Text, View, Document, StyleSheet, Font, Link, Image } from '@react-pdf/renderer';
+import { Page, Text, View, Document, StyleSheet, Font, Link } from '@react-pdf/renderer';
+import { profile, type CvContent, type Lang } from '../data/cv';
 
-// Register Roboto font for Turkish character support
+// ATS-friendly PDF:
+// - single column, top-to-bottom reading order (no sidebar, no tables, no text boxes)
+// - no photo, no icons, no skill bars; contact details as plain, selectable text in the body
+// - standard section headings, consistent dates, real text bullets ("•")
+// Roboto is used for full Turkish character support (Ş, İ, ğ, ı ...).
 Font.register({
     family: 'Roboto',
     fonts: [
-        { src: 'https://cdnjs.cloudflare.com/ajax/libs/ink/3.1.10/fonts/Roboto/roboto-light-webfont.ttf', fontWeight: 300 },
         { src: 'https://cdnjs.cloudflare.com/ajax/libs/ink/3.1.10/fonts/Roboto/roboto-regular-webfont.ttf', fontWeight: 400 },
         { src: 'https://cdnjs.cloudflare.com/ajax/libs/ink/3.1.10/fonts/Roboto/roboto-medium-webfont.ttf', fontWeight: 500 },
         { src: 'https://cdnjs.cloudflare.com/ajax/libs/ink/3.1.10/fonts/Roboto/roboto-bold-webfont.ttf', fontWeight: 700 },
-    ]
+    ],
 });
+// Do not split words with hyphens: keeps keywords intact for parsers.
+Font.registerHyphenationCallback((word) => [word]);
+
+const INK = '#111827';
+const MUTED = '#374151';
+const ACCENT = '#1f3a8a';
 
 const styles = StyleSheet.create({
     page: {
-        flexDirection: 'row-reverse', // ATS Optimization: Main content first in DOM, reversed visually
-        backgroundColor: '#FFFFFF',
-        fontFamily: 'Roboto', // Changed to Roboto for Turkish support
+        fontFamily: 'Roboto',
+        fontSize: 9.5,
+        lineHeight: 1.35,
+        color: INK,
+        paddingTop: 34,
+        paddingBottom: 34,
+        paddingHorizontal: 42,
     },
-    sidebar: {
-        width: '30%',
-        backgroundColor: '#0f172a',
-        color: 'white',
-        padding: 15,
-        paddingTop: 10, // Reduced top padding specifically
-        height: '100%',
-    },
-    main: {
-        width: '70%',
-        padding: 20,
-        paddingTop: 10, // Reduced from 15
-    },
-    profileImage: {
-        width: 120,
-        height: 140,
-        borderRadius: 6,
-        marginBottom: 20,
-        alignSelf: 'center',
-        objectFit: 'cover'
-    },
-    sidebarSection: {
-        marginBottom: 12,
-        borderBottomWidth: 1,
-        borderBottomColor: 'rgba(255,255,255,0.1)',
-        paddingBottom: 8,
-    },
-    sidebarTitle: {
-        fontSize: 10,
-        fontWeight: 700,
-        color: '#3b82f6',
-        marginBottom: 8,
-        textTransform: 'uppercase',
-    },
-    sidebarText: {
-        fontSize: 8,
-        color: 'rgba(255,255,255,0.8)',
-        marginBottom: 4,
-        lineHeight: 1.4,
-    },
-    sidebarLink: {
-        fontSize: 8,
-        color: 'rgba(255,255,255,0.8)',
-        textDecoration: 'none',
-        marginBottom: 4
-    },
-    name: {
-        fontSize: 20,
-        fontWeight: 700,
-        color: '#0f172a',
-        marginBottom: 2,
-        textTransform: 'uppercase',
-    },
-    title: {
-        fontSize: 10,
-        color: '#3b82f6',
-        marginBottom: 2, // Reduced from 4
-        fontWeight: 700,
-    },
-    summary: {
-        fontSize: 8,
-        lineHeight: 1.3, // Slightly tighter line height
-        color: '#475569',
-        marginBottom: 4, // Reduced from 8
-        paddingLeft: 10,
-        borderLeftWidth: 3,
-        borderLeftColor: '#3b82f6',
-    },
+    name: { fontSize: 20, fontWeight: 700, lineHeight: 1.2 },
+    title: { fontSize: 11, fontWeight: 500, color: ACCENT, marginTop: 2 },
+    contact: { fontSize: 9, color: MUTED, marginTop: 3 },
+    link: { color: MUTED, textDecoration: 'none' },
+    section: { marginTop: 10 },
     sectionTitle: {
-        fontSize: 12,
+        fontSize: 10.5,
         fontWeight: 700,
-        color: '#0f172a',
-        marginBottom: 3, // Reduced from 4
-        marginTop: 3, // Reduced from 4
-        borderBottomWidth: 1,
-        borderBottomColor: '#e2e8f0',
-        paddingBottom: 2, // Reduced from 3
-        flexDirection: 'row',
-        alignItems: 'center',
+        color: ACCENT,
+        letterSpacing: 0.6,
+        borderBottomWidth: 0.75,
+        borderBottomColor: '#9ca3af',
+        paddingBottom: 2,
+        marginBottom: 5,
     },
-    experienceItem: {
-        marginBottom: 4, // Reduced from 6
-    },
-    role: {
-        fontSize: 10,
-        fontWeight: 700,
-        color: '#0f172a',
-    },
-    company: {
-        fontSize: 8,
-        color: '#3b82f6',
-        marginBottom: 2,
-        fontWeight: 700,
-    },
-    task: {
-        fontSize: 7.5,
-        color: '#475569',
-        marginBottom: 1, // Reduced from 1.5
-        paddingLeft: 8,
-    },
-    achievementTitle: {
-        fontSize: 10,
-        fontWeight: 700,
-        color: '#0f172a',
-        marginBottom: 2,
-    },
-    achievementDesc: {
-        fontSize: 9,
-        color: '#475569',
-        marginBottom: 2, // Reduced from 4
-    },
-    bullet: {
-        width: 3,
-        height: 3,
-        backgroundColor: '#3b82f6',
-        borderRadius: 2,
-        marginRight: 5,
-        marginTop: 4
-    },
-    taskRow: {
-        flexDirection: 'row',
-        marginBottom: 2
-    }
+    paragraph: { color: MUTED },
+    item: { marginBottom: 6 },
+    itemHeader: { flexDirection: 'row', justifyContent: 'space-between' },
+    itemTitle: { fontWeight: 700, flexShrink: 1, paddingRight: 8 },
+    itemDate: { color: MUTED },
+    itemSub: { color: MUTED, marginBottom: 1 },
+    bulletRow: { flexDirection: 'row', marginTop: 1 },
+    bulletChar: { width: 9 },
+    bulletText: { flex: 1, color: MUTED },
+    refs: { fontSize: 8.5, color: MUTED },
+    skillLine: { marginBottom: 2 },
+    skillLabel: { fontWeight: 700 },
 });
 
-interface CVDocumentProps {
-    t: any;
+function splitCompany(company: string) {
+    const parts = company.split('|').map((p) => p.trim()).filter(Boolean);
+    if (parts.length >= 3) return { org: parts[0], location: parts[1], period: parts.slice(2).join(' ') };
+    if (parts.length === 2) return { org: parts[0], location: '', period: parts[1] };
+    return { org: company, location: '', period: '' };
 }
 
-const CVDocument: React.FC<CVDocumentProps> = ({ t }) => (
-    <Document>
-        <Page size="A4" style={styles.page}>
-            <View style={styles.main}>
-                <View style={{ marginBottom: 20 }}>
-                    <Text style={styles.name}>AHMET MERSİN</Text>
-                    <Text style={styles.title}>{t.title}</Text>
-                    <Text style={styles.summary}>
-                        {t.summary.replace(/"/g, '')}
-                    </Text>
-                </View>
+const stripQuotes = (s: string) => s.replace(/^["']|["']$/g, '').trim();
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
-                <View style={styles.sectionTitle}>
-                    <View style={{ width: 4, height: 4, backgroundColor: '#0f172a', borderRadius: 2, marginRight: 8 }} />
-                    <Text>{t.achievements}</Text>
-                </View>
-                {t.notablePoints.map((point: any, idx: number) => (
-                    <View key={idx} style={{ marginBottom: 10 }}>
-                        <Text style={styles.achievementTitle}>{point.title}</Text>
-                        <Text style={styles.achievementDesc}>{point.desc}</Text>
-                        {point.links ? (
-                            point.links.map((l: any, li: number) => (
-                                <Link key={li} src={l.url} style={{ fontSize: 9, color: '#3b82f6', textDecoration: 'none' }}>
-                                    {l.label}: {l.url}
-                                </Link>
-                            ))
-                        ) : point.link && (
-                            <Link src={point.link} style={{ fontSize: 9, color: '#3b82f6', textDecoration: 'none' }}>
-                                {point.link}
-                            </Link>
-                        )}
-                    </View>
-                ))}
+const Bullet = ({ children }: { children: React.ReactNode }) => (
+    <View style={styles.bulletRow}>
+        <Text style={styles.bulletChar}>•</Text>
+        <Text style={styles.bulletText}>{children}</Text>
+    </View>
+);
 
-                {t.patents && t.patents.length > 0 && (
-                    <>
-                        <View style={styles.sectionTitle}>
-                            <View style={{ width: 4, height: 4, backgroundColor: '#0f172a', borderRadius: 2, marginRight: 8 }} />
-                            <Text>{t.patentsTitle}</Text>
-                        </View>
-                        {t.patents.map((p: any, idx: number) => (
-                            <View key={idx} style={{ marginBottom: 6 }}>
-                                <Text style={styles.achievementTitle}>{p.name} — {p.title} ({p.kind})</Text>
-                                <Text style={styles.achievementDesc}>
-                                    {p.identifier}{p.dates ? ` · ${p.dates}` : ''}
-                                </Text>
-                                {p.scope && <Text style={styles.achievementDesc}>{p.scope}</Text>}
-                                {p.link && (
-                                    <Link src={p.link} style={{ fontSize: 9, color: '#3b82f6', textDecoration: 'none' }}>
-                                        {p.link}
-                                    </Link>
-                                )}
+const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
+    <View style={styles.section}>
+        <Text style={styles.sectionTitle}>{title}</Text>
+        {children}
+    </View>
+);
+
+// Contacts shown on the PDF, as full plain-text URLs so parsers and humans can read them.
+const pdfContactTypes = ['email', 'website', 'linkedin', 'github', 'hackerone'];
+
+interface CVDocumentProps {
+    t: CvContent;
+    lang: Lang;
+}
+
+const CVDocument: React.FC<CVDocumentProps> = ({ t, lang }) => {
+    const contacts = profile.contacts.filter((c) => pdfContactTypes.includes(c.type));
+    const primary = contacts.filter((c) => c.type === 'email' || c.type === 'website');
+    const profiles = contacts.filter((c) => c.type !== 'email' && c.type !== 'website');
+    const location = `${profile.location.city}, ${profile.location.country}`;
+
+    return (
+        <Document title={`${profile.name} - CV`} author={profile.name} subject={t.title} language={lang}>
+            <Page size="A4" style={styles.page}>
+                {/* Header: name, target title, contact line (in body, not in a page header) */}
+                <Text style={styles.name}>{lang === 'tr' ? 'AHMET MERSİN' : 'AHMET MERSIN'}</Text>
+                <Text style={styles.title}>{t.title}</Text>
+                <Text style={styles.contact}>
+                    {[location, ...primary.map((c) => (c.type === 'email' ? c.label : bare(c.url)))].join('  |  ')}
+                </Text>
+                <Text style={styles.contact}>
+                    {profiles.map((c, i) => (
+                        <Text key={c.type}>
+                            {i > 0 ? '  |  ' : ''}
+                            <Link src={c.url} style={styles.link}>{bare(c.url)}</Link>
+                        </Text>
+                    ))}
+                </Text>
+
+                <Section title={t.summaryTitle}>
+                    <Text style={styles.paragraph}>{stripQuotes(t.summary)}</Text>
+                </Section>
+
+                <Section title={t.knowHow}>
+                    {profile.skillGroups.map((g) => (
+                        <Text key={g.en} style={styles.skillLine}>
+                            <Text style={styles.skillLabel}>{g[lang]}: </Text>
+                            <Text style={styles.paragraph}>{g.items.join(', ')}</Text>
+                        </Text>
+                    ))}
+                </Section>
+
+                <Section title={t.workExperience}>
+                    {t.experiences.map((exp) => {
+                        const c = splitCompany(exp.company);
+                        return (
+                            <View key={`${exp.role}-${exp.company}`} style={styles.item} wrap={false}>
+                                <View style={styles.itemHeader}>
+                                    <Text style={styles.itemTitle}>{exp.role}</Text>
+                                    <Text style={styles.itemDate}>{c.period}</Text>
+                                </View>
+                                <Text style={styles.itemSub}>{c.org}{c.location ? `, ${c.location}` : ''}</Text>
+                                {exp.tasks.map((task) => <Bullet key={task}>{task}</Bullet>)}
+                            </View>
+                        );
+                    })}
+                </Section>
+
+                <Section title={t.achievements}>
+                    {t.notablePoints.map((p) => {
+                        const refs = p.links ? p.links.map((l) => l.url) : p.link ? [p.link] : [];
+                        return (
+                            <View key={p.title} style={styles.item} wrap={false}>
+                                <Text style={styles.itemTitle}>{p.title}</Text>
+                                <Text style={styles.paragraph}>{p.desc}</Text>
+                                {refs.filter((u) => u.startsWith('http')).map((u) => (
+                                    <Link key={u} src={u} style={[styles.link, styles.refs]}>{u}</Link>
+                                ))}
+                            </View>
+                        );
+                    })}
+                </Section>
+
+                {t.patents.length > 0 && (
+                    <Section title={t.patentsTitle}>
+                        {t.patents.map((p) => (
+                            <View key={p.name} style={styles.item} wrap={false}>
+                                <Text style={styles.itemTitle}>{p.name}: {p.title} ({p.kind})</Text>
+                                <Text style={styles.paragraph}>{p.identifier}{p.dates ? `  |  ${p.dates}` : ''}</Text>
+                                {p.scope && <Text style={styles.paragraph}>{p.scope}</Text>}
                             </View>
                         ))}
-                    </>
+                    </Section>
                 )}
 
-                <View style={styles.sectionTitle}>
-                    <View style={{ width: 4, height: 4, backgroundColor: '#0f172a', borderRadius: 2, marginRight: 8 }} />
-                    <Text>{t.workExperience}</Text>
-                </View>
-                {t.experiences.map((exp: any, idx: number) => (
-                    <View key={idx} style={styles.experienceItem}>
-                        <Text style={styles.role}>{exp.role}</Text>
-                        <Text style={styles.company}>{exp.company}</Text>
-                        {exp.tasks.map((task: string, tidx: number) => (
-                            <View key={tidx} style={styles.taskRow}>
-                                <View style={styles.bullet} />
-                                <Text style={styles.task}>{task}</Text>
-                            </View>
-                        ))}
-                    </View>
-                ))}
-            </View>
-
-            <View style={styles.sidebar}>
-                <View style={styles.sidebarSection}>
-                    <Text style={styles.sidebarTitle}>{t.contact}</Text>
-                    <Text style={styles.sidebarText}>hestiases@gmail.com</Text>
-
-                    <Link src="https://ahmetmersin.com" style={styles.sidebarLink}>ahmetmersin.com</Link>
-                    <Link src="https://www.linkedin.com/in/ahmetmersin/" style={styles.sidebarLink}>LinkedIn</Link>
-                    <Link src="https://hackerone.com/iwallplace" style={styles.sidebarLink}>HackerOne</Link>
-                    <Link src="https://app.letsdefend.io/user/ahmetmersin" style={styles.sidebarLink}>LetsDefend</Link>
-                    <Link src="https://medium.com/@iwallplace" style={styles.sidebarLink}>Medium</Link>
-                    <Link src="https://www.exploit-db.com/exploits/42634" style={styles.sidebarLink}>Exploit-DB</Link>
-                </View>
-
-                <View style={styles.sidebarSection}>
-                    <Text style={styles.sidebarTitle}>{t.knowHow}</Text>
-                    <Text style={styles.sidebarText}>• MITRE ATT&CK / TCP/IP</Text>
-                    <Text style={styles.sidebarText}>• Wireshark / Network Analysis</Text>
-                    <Text style={styles.sidebarText}>• Dynamic Malware Analysis</Text>
-                    <Text style={styles.sidebarText}>• Web app pentest (Burp)</Text>
-                    <Text style={styles.sidebarText}>• Network pentest (Nessus)</Text>
-                    <Text style={styles.sidebarText}>• SIEM (Qradar, Wazuh)</Text>
-                    <Text style={styles.sidebarText}>• Cyber Threat Intelligence</Text>
-                    <Text style={styles.sidebarText}>• Siemens NX Modelling 2206 / Arçelik Akademi</Text>
-                    <Text style={styles.sidebarText}>• SAP & Teamcenter Lifecycle Management</Text>
-                </View>
-
-                <View style={styles.sidebarSection}>
-                    <Text style={styles.sidebarTitle}>{t.certificates}</Text>
-                    {t.certList.map((cert: string, idx: number) => (
-                        <Text key={idx} style={styles.sidebarText}>• {cert}</Text>
-                    ))}
-                </View>
-
-                <View style={styles.sidebarSection}>
-                    <Text style={styles.sidebarTitle}>{t.education}</Text>
-                    {t.educationList.map((edu: any, idx: number) => (
-                        <View key={idx} style={{ marginBottom: 8 }}>
-                            <Text style={{ fontSize: 9, fontWeight: 'bold', color: 'white' }}>{edu.school}</Text>
-                            <Text style={styles.sidebarText}>{edu.degree}</Text>
-                            <Text style={styles.sidebarText}>{edu.dates}</Text>
+                <Section title={t.education}>
+                    {t.educationList.map((e) => (
+                        <View key={`${e.school}-${e.dates}`} style={styles.itemHeader}>
+                            <Text style={styles.itemTitle}>{e.degree}, {e.school}</Text>
+                            <Text style={styles.itemDate}>{e.dates}</Text>
                         </View>
                     ))}
-                </View>
-            </View>
-        </Page>
-    </Document>
-);
+                </Section>
+
+                <Section title={t.certificates}>
+                    {t.certList.map((cert) => <Bullet key={cert}>{cert}</Bullet>)}
+                </Section>
+            </Page>
+        </Document>
+    );
+};
 
 export default CVDocument;
