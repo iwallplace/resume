@@ -5,7 +5,8 @@ This is a modern, interactive CV website built with [Next.js](https://nextjs.org
 ## 🚀 Features
 
 -   **Dynamic Content:** Switch seamlessly between English and Turkish.
--   **PDF Export:** Generate a print-ready, single-page PDF of the CV directly from the browser using `@react-pdf/renderer`.
+-   **ATS-friendly PDF Export:** Generate a single-column, text-based PDF (no photo, sidebar, icons or tables; standard headings; plain-text contact line) directly from the browser using `@react-pdf/renderer`.
+-   **Single-column page:** The web page follows the same top-to-bottom order (Summary → Skills → Experience → Achievements → Patents → Education → Certifications); printing it hides the photo and controls.
 -   **Responsive Design:** optimized for all devices (Mobile, Tablet, Desktop).
 -   **Cybersecurity Focus:** Tailored layout to highlight skills, certifications (Mitre ATT&CK, Wireshark, etc.), and professional experience.
 
@@ -39,7 +40,7 @@ This is a modern, interactive CV website built with [Next.js](https://nextjs.org
 
 ## 📄 PDF Generation Details
 
-The PDF generation logic is located in `src/components/CVDocument.tsx`. It uses the **Roboto** font to ensure all Turkish characters (Ş, İ, ğ, etc.) are rendered correctly. The layout is optimized to fit strictly on a single A4 page by carefully managing padding and font sizes.
+The PDF generation logic is located in `src/components/CVDocument.tsx`. It uses the **Roboto** font to ensure all Turkish characters (Ş, İ, ğ, etc.) are rendered correctly. The layout is a single-column, ATS-friendly A4 document (currently two pages) with standard section headings and real text bullets.
 
 ## 📝 License
 

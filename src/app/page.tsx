@@ -27,50 +27,12 @@ const visibleContactTypes = new Set<ContactType>([
     'email',
     'website',
     'linkedin',
+    'github',
     'hackerone',
     'letsdefend',
     'medium',
     'exploit-db',
 ]);
-
-function ContactIcon({ type }: { type: ContactType }) {
-    const shared = {
-        xmlns: 'http://www.w3.org/2000/svg',
-        viewBox: '0 0 24 24',
-        fill: 'none',
-        stroke: 'currentColor',
-        strokeWidth: 2,
-        strokeLinecap: 'round' as const,
-        strokeLinejoin: 'round' as const,
-        'aria-hidden': true,
-    };
-
-    if (type === 'email') {
-        return <svg {...shared}><path d="M4 5h16v14H4z" /><path d="m4 7 8 6 8-6" /></svg>;
-    }
-
-    if (type === 'website') {
-        return <svg {...shared}><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.2 2.4 3.4 5.4 3.4 9S14.2 18.6 12 21" /><path d="M12 3c-2.2 2.4-3.4 5.4-3.4 9S9.8 18.6 12 21" /></svg>;
-    }
-
-    if (type === 'linkedin') {
-        return <svg {...shared}><path d="M6.5 10v8" /><path d="M6.5 6v.01" /><path d="M10.5 18v-4.6c0-2.1 1.2-3.4 3.1-3.4 1.8 0 3.1 1.1 3.1 3.5V18" /><path d="M10.5 10v8" /></svg>;
-    }
-
-    if (type === 'hackerone') {
-        return <svg {...shared}><path d="M7 5v14" /><path d="M17 5v14" /><path d="M7 12h10" /><path d="M12 5v14" /></svg>;
-    }
-
-    if (type === 'letsdefend') {
-        return <svg {...shared}><path d="M3 12h4l2-5 5 10 2-5h5" /></svg>;
-    }
-
-    if (type === 'medium') {
-        return <svg {...shared}><path d="M5 18V6l5.2 8L15.5 6v12" /><path d="M19 7v10" /></svg>;
-    }
-
-    return <svg {...shared}><path d="M12 3 5 6v6c0 4.6 3.1 7.6 7 9 3.9-1.4 7-4.4 7-9V6z" /><path d="m9.5 12 1.7 1.7 3.8-4" /></svg>;
-}
 
 function splitCompany(company: string) {
     const [organization, locationOrPeriod, maybePeriod] = company.split('|').map((part) => part.trim());
@@ -79,12 +41,6 @@ function splitCompany(company: string) {
         location: maybePeriod ? locationOrPeriod : '',
         period: maybePeriod ?? locationOrPeriod ?? '',
     };
-}
-
-function referenceFor(point: { link?: string; links?: { label: string; url: string }[] }) {
-    if (point.links?.length) return point.links[0];
-    if (point.link) return { label: 'View News', url: point.link };
-    return null;
 }
 
 export default function CVPage() {
@@ -103,19 +59,11 @@ export default function CVPage() {
 
     const ui = lang === 'tr'
         ? {
-            achievements: 'BAŞARILAR',
-            patents: 'PATENTLER',
-            experience: 'DENEYİM',
-            education: 'EĞİTİM',
             human: 'CV',
             machine: 'MAKİNE',
             pdf: 'PDF',
         }
         : {
-            achievements: 'ACHIEVEMENTS',
-            patents: 'PATENTS',
-            experience: 'EXPERIENCE',
-            education: 'EDUCATION',
             human: 'CV',
             machine: 'MACHINE',
             pdf: 'PDF',
@@ -197,7 +145,7 @@ export default function CVPage() {
                     {ui.machine}
                 </button>
                 <PDFDownloadLink
-                    document={<CVDocument t={t} />}
+                    document={<CVDocument t={t} lang={lang} />}
                     fileName={`Ahmet_Mersin_CV_${lang.toUpperCase()}.pdf`}
                     className="mode-btn"
                     style={{ textDecoration: 'none' }}
@@ -207,147 +155,122 @@ export default function CVPage() {
             </div>
 
             {view === 'human' ? (
-                <>
-                    <aside className="sidebar">
-                        <div className="profile-image-container">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                                src="/profile.jpg"
-                                alt="Ahmet Mersin"
-                                className="profile-image"
-                            />
-                        </div>
-
-                        <section className="sidebar-section">
-                            <h2 className="section-title-sidebar">{t.contact}</h2>
-                            <div className="contact-list">
+                <main className="resume">
+                    <header className="resume-header">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/profile.jpg" alt="Ahmet Mersin" className="resume-photo" />
+                        <div className="resume-id">
+                            <h1 className="name">{lang === 'tr' ? 'AHMET MERSİN' : 'AHMET MERSIN'}</h1>
+                            <p className="role-title">{t.title}</p>
+                            <p className="contact-line">
+                                <span>{profile.location.city}, {profile.location.country}</span>
                                 {contacts.map((contact) => (
                                     <a
                                         key={contact.type}
-                                        className="contact-item"
                                         href={contact.url}
                                         target={contact.type === 'email' ? undefined : '_blank'}
                                         rel={contact.type === 'email' ? undefined : 'noopener noreferrer'}
                                     >
-                                        <ContactIcon type={contact.type} />
-                                        <span>{contact.label}</span>
+                                        {contact.label}
                                     </a>
                                 ))}
+                            </p>
+                        </div>
+                    </header>
+
+                    <section className="resume-section">
+                        <h2 className="section-title">{t.summaryTitle}</h2>
+                        <p className="summary">{t.summary.replace(/^["']|["']$/g, '')}</p>
+                    </section>
+
+                    <section className="resume-section">
+                        <h2 className="section-title">{t.knowHow}</h2>
+                        <dl className="skills">
+                            {profile.skillGroups.map((group) => (
+                                <div key={group.en} className="skill-row">
+                                    <dt>{group[lang]}</dt>
+                                    <dd>{group.items.join(', ')}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </section>
+
+                    <section className="resume-section">
+                        <h2 className="section-title">{t.workExperience}</h2>
+                        {t.experiences.map((exp) => {
+                            const company = splitCompany(exp.company);
+                            return (
+                                <article key={`${exp.role}-${exp.company}`} className="entry">
+                                    <div className="entry-head">
+                                        <h3>{exp.role}</h3>
+                                        <span className="entry-date">{company.period}</span>
+                                    </div>
+                                    <p className="entry-sub">
+                                        {company.organization}{company.location ? `, ${company.location}` : ''}
+                                    </p>
+                                    <ul className="entry-list">
+                                        {exp.tasks.map((task) => <li key={task}>{task}</li>)}
+                                    </ul>
+                                </article>
+                            );
+                        })}
+                    </section>
+
+                    <section className="resume-section">
+                        <h2 className="section-title">{t.achievements}</h2>
+                        {t.notablePoints.map((point) => {
+                            const refs = point.links?.length
+                                ? point.links
+                                : point.link ? [{ label: t.viewMedia.replace(/\s*→$/, ''), url: point.link }] : [];
+                            return (
+                                <article key={point.title} className="entry">
+                                    <h3>{point.title}</h3>
+                                    <p className="entry-text">{point.desc}</p>
+                                    {refs.length > 0 && (
+                                        <p className="entry-links">
+                                            {refs.map((ref) => (
+                                                <a key={ref.url} href={ref.url} target="_blank" rel="noopener noreferrer">{ref.label}</a>
+                                            ))}
+                                        </p>
+                                    )}
+                                </article>
+                            );
+                        })}
+                    </section>
+
+                    <section className="resume-section">
+                        <h2 className="section-title">{t.patentsTitle}</h2>
+                        {t.patents.map((patent) => (
+                            <article key={patent.name} className="entry">
+                                <h3>{patent.name}: {patent.title} <span className="muted">({patent.kind})</span></h3>
+                                <p className="entry-text">{patent.identifier}{patent.dates ? ` · ${patent.dates}` : ''}</p>
+                                {patent.scope && <p className="entry-text">{patent.scope}</p>}
+                                {patent.link && (
+                                    <p className="entry-links">
+                                        <a href={patent.link} target="_blank" rel="noopener noreferrer">{t.viewPatent.replace(/\s*→$/, '')}</a>
+                                    </p>
+                                )}
+                            </article>
+                        ))}
+                    </section>
+
+                    <section className="resume-section">
+                        <h2 className="section-title">{t.education}</h2>
+                        {t.educationList.map((edu) => (
+                            <div key={`${edu.school}-${edu.dates}`} className="entry-head edu">
+                                <h3>{edu.degree}, <span className="muted">{edu.school}</span></h3>
+                                <span className="entry-date">{edu.dates}</span>
                             </div>
-                        </section>
+                        ))}
+                    </section>
 
-                        <section className="sidebar-section">
-                            <h2 className="section-title-sidebar">{lang === 'tr' ? 'TEMEL YETKİNLİKLER' : 'CORE SKILLS'}</h2>
-                            <ul className="sidebar-list">
-                                {profile.skills.map((skill) => (
-                                    <li key={skill}>{skill}</li>
-                                ))}
-                            </ul>
-                        </section>
-
-                        <section className="sidebar-section">
-                            <h2 className="section-title-sidebar">{t.certificates}</h2>
-                            <ul className="sidebar-list">
-                                {t.certList.map((cert) => (
-                                    <li key={cert}>{cert}</li>
-                                ))}
-                            </ul>
-                        </section>
-                    </aside>
-
-                    <main className="main-content">
-                        <header className="hero">
-                            <h1 className="name">AHMET MERSIN</h1>
-                            <p className="role-title">{t.title}</p>
-                            <blockquote className="summary-section">{t.summary}</blockquote>
-                        </header>
-
-                        <section className="resume-section">
-                            <h2 className="section-title-main">{ui.achievements}</h2>
-                            <div className="simple-list">
-                                {t.notablePoints.map((point) => {
-                                    const ref = referenceFor(point);
-
-                                    return (
-                                        <article key={point.title} className="simple-row">
-                                            <span className="row-marker" aria-hidden="true" />
-                                            <div className="row-copy">
-                                                <h3>{point.title}</h3>
-                                                <p>{point.desc}</p>
-                                            </div>
-                                            {ref && (
-                                                <a className="row-link" href={ref.url} target="_blank" rel="noopener noreferrer">
-                                                    {point.links?.length ? ref.label : t.viewMedia}
-                                                </a>
-                                            )}
-                                        </article>
-                                    );
-                                })}
-                            </div>
-                        </section>
-
-                        <section className="resume-section">
-                            <h2 className="section-title-main">{ui.patents}</h2>
-                            <div className="simple-list">
-                                {t.patents.map((patent) => (
-                                    <article key={patent.name} className="simple-row">
-                                        <span className="row-marker" aria-hidden="true" />
-                                        <div className="row-copy">
-                                            <h3>{patent.name} — {patent.title}</h3>
-                                            <p>{patent.identifier}{patent.scope ? ` · ${patent.scope}` : ''}</p>
-                                        </div>
-                                        {patent.link && (
-                                            <a className="row-link" href={patent.link} target="_blank" rel="noopener noreferrer">
-                                                {t.viewPatent}
-                                            </a>
-                                        )}
-                                    </article>
-                                ))}
-                            </div>
-                        </section>
-
-                        <section className="resume-section">
-                            <h2 className="section-title-main">{ui.experience}</h2>
-                            <div className="timeline-list">
-                                {t.experiences.map((exp) => {
-                                    const company = splitCompany(exp.company);
-
-                                    return (
-                                        <article key={`${exp.role}-${exp.company}`} className="timeline-item">
-                                            <div className="timeline-date">{company.period}</div>
-                                            <div className="timeline-copy">
-                                                <h3>{exp.role}</h3>
-                                                <p className="timeline-company">
-                                                    {company.organization}{company.location ? ` · ${company.location}` : ''}
-                                                </p>
-                                                <ul className="timeline-tasks">
-                                                    {exp.tasks.map((task) => (
-                                                        <li key={task}>{task}</li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-                                        </article>
-                                    );
-                                })}
-                            </div>
-                        </section>
-
-                        <section className="resume-section">
-                            <h2 className="section-title-main">{ui.education}</h2>
-                            <div className="timeline-list compact">
-                                {t.educationList.map((edu) => (
-                                    <article key={`${edu.school}-${edu.dates}`} className="timeline-item">
-                                        <div className="timeline-date">{edu.dates}</div>
-                                        <div className="timeline-copy">
-                                            <h3>{edu.school}</h3>
-                                            <p>{edu.degree}</p>
-                                        </div>
-                                    </article>
-                                ))}
-                            </div>
-                        </section>
-                    </main>
-                </>
+                    <section className="resume-section">
+                        <h2 className="section-title">{t.certificates}</h2>
+                        <ul className="entry-list">
+                            {t.certList.map((cert) => <li key={cert}>{cert}</li>)}
+                        </ul>
+                    </section>
+                </main>
             ) : (
                 <main className="machine-view">
                     <div className="machine-head">

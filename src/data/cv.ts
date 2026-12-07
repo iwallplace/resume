@@ -23,11 +23,17 @@ export const profile = {
         { type: 'medium', label: 'Medium', url: 'https://medium.com/@iwallplace' },
         { type: 'exploit-db', label: 'Exploit-DB', url: 'https://www.exploit-db.com/exploits/42634' },
     ],
+    // Grouped skills: used by the PDF and the page ("Skills" section).
+    skillGroups: [
+        { en: 'Security', tr: 'Güvenlik', items: ['Web application pentest (Burp Suite, Invicti)', 'Network pentest (Nessus, Claroty)', 'ICS / SCADA risk assessment', 'Dynamic malware analysis', 'Cyber threat intelligence', 'MITRE ATT&CK'] },
+        { en: 'Monitoring & Network', tr: 'İzleme & Ağ', items: ['SIEM (IBM QRadar, Wazuh)', 'Wireshark / network analysis', 'TCP/IP, OSI model', 'SDLC'] },
+        { en: 'Engineering & Business Tools', tr: 'Mühendislik & İş Araçları', items: ['SAP', 'Teamcenter PLM', 'Siemens NX 2206', 'Jira / Agile', 'Excel (pivot, macros)'] },
+    ],
     skills: [
         'MITRE ATT&CK / OSI Model TCP/IP',
         'Wireshark Expert / Network Analysis',
         'Dynamic Malware Analysis',
-        'Web app pentest & Burp - İnvicti',
+        'Web app pentest & Burp - Invicti',
         'Network pentest & Nessus - Claroty',
         'SIEM Engineer & IBM Qradar-Wazuh',
         'Cyber Threat Intelligence / SDLC',
@@ -53,6 +59,7 @@ export type CvContent = {
     title: string;
     contact: string;
     knowHow: string;
+    summaryTitle: string;
     certificates: string;
     education: string;
     workExperience: string;
@@ -73,16 +80,17 @@ export const translations: Record<Lang, CvContent> = {
     en: {
         title: "Technician & Cybersecurity Researcher",
         contact: "CONTACT",
-        knowHow: "KNOW HOW",
-        certificates: "CERTIFICATES",
+        knowHow: "SKILLS",
+        summaryTitle: "SUMMARY",
+        certificates: "CERTIFICATIONS",
         education: "EDUCATION",
         workExperience: "WORK EXPERIENCE",
-        achievements: "NOTABLE ACHIEVEMENTS & MEDIA",
-        patentsTitle: "PATENTS & INTELLECTUAL PROPERTY",
+        achievements: "ACHIEVEMENTS & SECURITY RESEARCH",
+        patentsTitle: "PATENTS",
         downloadPdf: "Download PDF",
         viewMedia: "View News →",
         viewPatent: "View on Espacenet →",
-        summary: '"I have gained experience working at the world\'s largest energy and automation company and Europe\'s leading home appliances manufacturer. I identified security vulnerabilities in assets belonging to global giants and earned awards. Throughout these processes, I have developed strong collaboration skills by working with diverse teams."',
+        summary: "Computer technician and cybersecurity researcher with 10+ years of bug bounty experience (HackerOne, Bugcrowd) and hands-on ICS/SCADA risk assessment at Schneider Electric. Credited with CVE-2017-17309, CVE-2026-46368 and CVE-2026-26897; reported vulnerabilities to the U.S. Department of Defense, General Motors, Uber and Yahoo. Inventor on a published patent application and a utility model application. R&D background at BEKO with SAP and Teamcenter PLM.",
         notablePoints: [
             {
                 title: "Huawei Router Critical Vulnerability (CVE-2017-17309 / EDB-ID: 42634)",
@@ -152,6 +160,15 @@ export const translations: Record<Lang, CvContent> = {
                 ]
             },
             {
+                role: "CYBERSECURITY RESEARCHER",
+                company: "HackerOne / Bugcrowd | 01.2015 - Present",
+                tasks: [
+                    "Identified security vulnerabilities in various web services and digital assets through bug bounty programs.",
+                    "Analyzed discovered vulnerabilities and prepared detailed, clear security reports.",
+                    "Contributed to increasing corporate security levels by providing actionable recommendations for closing vulnerabilities."
+                ]
+            },
+            {
                 role: "R&D TECHNICIAN",
                 company: "BEKO | 01.2024 - 06.2025",
                 tasks: [
@@ -164,7 +181,7 @@ export const translations: Record<Lang, CvContent> = {
                 role: "HVAC TECHNICIAN",
                 company: "Tor Demir Metal | Manisa | 07.2021 - 10.2023",
                 tasks: [
-                    "Preparation of prototypes and guidelines for mass production stages.",
+                    "Prepared prototypes and guidelines for mass production stages.",
                     "Optimized technical production processes and ensured maximum machinery uptime."
                 ]
             },
@@ -172,7 +189,7 @@ export const translations: Record<Lang, CvContent> = {
                 role: "HVAC TECHNICIAN",
                 company: "Termokar | Manisa | 08.2019 - 04.2021",
                 tasks: [
-                    "Control of production processes and operational quality.",
+                    "Controlled production processes and operational quality.",
                     "Ensured rigorous quality control standards across assembly lines."
                 ]
             },
@@ -181,15 +198,6 @@ export const translations: Record<Lang, CvContent> = {
                 company: "Balıkesir University, IT Department | 01.2019 - 06.2019",
                 tasks: [
                     "Acquired hands-on expertise in network administration and enterprise security monitoring within a large-scale academic environment."
-                ]
-            },
-            {
-                role: "CYBERSECURITY RESEARCHER",
-                company: "HackerOne / Bugcrowd | 01.2015 - Present",
-                tasks: [
-                    "Identified security vulnerabilities in various web services and digital assets through bug bounty programs.",
-                    "Analyzed discovered vulnerabilities and prepared detailed, clear security reports.",
-                    "Contributed to increasing corporate security levels by providing actionable recommendations for closing vulnerabilities."
                 ]
             }
         ],
@@ -211,16 +219,17 @@ export const translations: Record<Lang, CvContent> = {
     tr: {
         title: "Teknisyen & Siber Güvenlik Araştırmacısı",
         contact: "İLETİŞİM",
-        knowHow: "BİLGİ BİRİKİMİ",
+        knowHow: "YETKİNLİKLER",
+        summaryTitle: "ÖZET",
         certificates: "SERTİFİKALAR",
         education: "EĞİTİM",
         workExperience: "İŞ DENEYİMİ",
-        achievements: "ÖNEMLİ BAŞARILAR & MEDYA",
-        patentsTitle: "PATENTLER & FİKRİ MÜLKİYET",
+        achievements: "BAŞARILAR & GÜVENLİK ARAŞTIRMALARI",
+        patentsTitle: "PATENTLER",
         downloadPdf: "PDF İndir",
         viewMedia: "Haberi Görüntüle →",
         viewPatent: "Espacenet'te Görüntüle →",
-        summary: '"Dünyanın en büyük enerji ve otomasyon şirketi ve Avrupa\'nın en büyük beyaz eşya üreticisinde çalışma deneyimine sahibim. Dünya devlerine ait varlıklarda güvenlik açıkları buldum ve ödüller kazandım. Bu süreçlerde birçok farklı insanla ve takımla uyum içinde çalışma fırsatı buldum."',
+        summary: "HackerOne ve Bugcrowd'da 10 yılı aşkın bug bounty deneyimi olan, Schneider Electric'te ICS/SCADA risk analizi yapan bilgisayar teknisyeni ve siber güvenlik araştırmacısı. CVE-2017-17309, CVE-2026-46368 ve CVE-2026-26897 zafiyetlerinin bulucusu; ABD Savunma Bakanlığı, General Motors, Uber ve Yahoo'ya zafiyet raporladı. Yayımlanmış bir patent başvurusu ve bir faydalı model başvurusu sahibi. BEKO'da SAP ve Teamcenter PLM ile Ar-Ge deneyimi.",
         notablePoints: [
             {
                 title: "Huawei Router Kritik Zafiyet (CVE-2017-17309 / EDB-ID: 42634)",
@@ -290,6 +299,15 @@ export const translations: Record<Lang, CvContent> = {
                 ]
             },
             {
+                role: "SİBER GÜVENLİK ARAŞTIRMACISI",
+                company: "HackerOne / Bugcrowd | 01.2015 - Güncel",
+                tasks: [
+                    "Bug bounty programları aracılığıyla çeşitli web servisleri ve dijital varlıklardaki güvenlik açıklarını tespit etti.",
+                    "Tespit edilen zafiyetleri analiz ederek detaylı ve anlaşılır güvenlik raporları hazırladı.",
+                    "Zafiyetlerin kapatılması için uygulanabilir öneriler sunarak kurumsal güvenlik seviyelerine katkıda bulundu."
+                ]
+            },
+            {
                 role: "AR-GE TEKNİSYENİ",
                 company: "BEKO | 01.2024 - 06.2025",
                 tasks: [
@@ -302,7 +320,7 @@ export const translations: Record<Lang, CvContent> = {
                 role: "İKLİMLENDİRME TEKNİSYENİ",
                 company: "Tor Demir Metal | Manisa | 07.2021 - 10.2023",
                 tasks: [
-                    "Prototip hazırlanması ve seri üretim aşamaları için klavuz hazırlanması.",
+                    "Prototipler ve seri üretim aşamaları için kılavuzlar hazırladı.",
                     "Teknik üretim süreçlerini optimize etti ve makine kullanım sürelerini maksimize etti."
                 ]
             },
@@ -310,7 +328,7 @@ export const translations: Record<Lang, CvContent> = {
                 role: "İKLİMLENDİRME TEKNİSYENİ",
                 company: "Termokar | Manisa | 08.2019 - 04.2021",
                 tasks: [
-                    "Üretim süreçlerinin kontrolü.",
+                    "Üretim süreçlerini ve operasyonel kaliteyi kontrol etti.",
                     "Montaj hatlarında sıkı kalite kontrol standartlarını sağladı."
                 ]
             },
@@ -319,15 +337,6 @@ export const translations: Record<Lang, CvContent> = {
                 company: "Balıkesir Üniversitesi, BT Daire Başkanlığı | 01.2019 - 06.2019",
                 tasks: [
                     "Akademik ortamlarda ağ yönetimi ve güvenlik izleme konularında uygulamalı deneyim kazandı."
-                ]
-            },
-            {
-                role: "SİBER GÜVENLİK ARAŞTIRMACISI",
-                company: "HackerOne / Bugcrowd | 01.2015 - Güncel",
-                tasks: [
-                    "Bug bounty programları aracılığıyla çeşitli web servisleri ve dijital varlıklardaki güvenlik açıklarını tespit etti.",
-                    "Tespit edilen zafiyetleri analiz ederek detaylı ve anlaşılır güvenlik raporları hazırladı.",
-                    "Zafiyetlerin kapatılması için uygulanabilir öneriler sunarak kurumsal güvenlik seviyelerine katkıda bulundu."
                 ]
             }
         ],
@@ -351,7 +360,7 @@ export const translations: Record<Lang, CvContent> = {
 // --- Helpers -------------------------------------------------------------
 
 // Bump when the CV content changes; surfaced to agents for cache/freshness.
-export const LAST_UPDATED = '2026-11-05';
+export const LAST_UPDATED = '2026-12-06';
 export const SITE_URL = 'https://ahmetmersin.com';
 
 const stripQuotes = (s: string) => s.replace(/^["']|["']$/g, '').trim();
