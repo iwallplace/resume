@@ -3,12 +3,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 
-const PDFDownloadLink = dynamic(
-    () => import('@react-pdf/renderer').then((mod) => mod.PDFDownloadLink),
+const PdfDownloadButton = dynamic(
+    () => import('../components/PdfDownloadButton'),
     { ssr: false, loading: () => <button className="mode-btn" style={{ opacity: 0.55 }}>PDF</button> }
 );
 
-import CVDocument from '../components/CVDocument';
 import {
     profile,
     translations,
@@ -144,14 +143,7 @@ export default function CVPage() {
                 >
                     {ui.machine}
                 </button>
-                <PDFDownloadLink
-                    document={<CVDocument t={t} lang={lang} />}
-                    fileName={`Ahmet_Mersin_CV_${lang.toUpperCase()}.pdf`}
-                    className="mode-btn"
-                    style={{ textDecoration: 'none' }}
-                >
-                    {({ loading }) => loading ? '...' : ui.pdf}
-                </PDFDownloadLink>
+                <PdfDownloadButton t={t} lang={lang} label={ui.pdf} />
             </div>
 
             {view === 'human' ? (
