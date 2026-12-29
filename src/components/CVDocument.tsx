@@ -1,6 +1,6 @@
 import React from 'react';
 import { Page, Text, View, Document, StyleSheet, Font, Link } from '@react-pdf/renderer';
-import { profile, type CvContent, type Lang } from '../data/cv';
+import { profile, skillItems, type CvContent, type Lang } from '../data/cv';
 
 // ATS-friendly PDF:
 // - single column, top-to-bottom reading order (no sidebar, no tables, no text boxes)
@@ -25,18 +25,18 @@ const ACCENT = '#1f3a8a';
 const styles = StyleSheet.create({
     page: {
         fontFamily: 'Roboto',
-        fontSize: 9.5,
-        lineHeight: 1.35,
+        fontSize: 9.3,
+        lineHeight: 1.3,
         color: INK,
-        paddingTop: 34,
-        paddingBottom: 34,
+        paddingTop: 26,
+        paddingBottom: 26,
         paddingHorizontal: 42,
     },
     name: { fontSize: 20, fontWeight: 700, lineHeight: 1.2 },
     title: { fontSize: 11, fontWeight: 500, color: ACCENT, marginTop: 2 },
     contact: { fontSize: 9, color: MUTED, marginTop: 3 },
     link: { color: MUTED, textDecoration: 'none' },
-    section: { marginTop: 10 },
+    section: { marginTop: 8 },
     sectionTitle: {
         fontSize: 10.5,
         fontWeight: 700,
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
         marginBottom: 5,
     },
     paragraph: { color: MUTED },
-    item: { marginBottom: 6 },
+    item: { marginBottom: 4 },
     itemHeader: { flexDirection: 'row', justifyContent: 'space-between' },
     itemTitle: { fontWeight: 700, flexShrink: 1, paddingRight: 8 },
     itemDate: { color: MUTED },
@@ -78,8 +78,8 @@ const Bullet = ({ children }: { children: React.ReactNode }) => (
     </View>
 );
 
-const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <View style={styles.section}>
+const Section = ({ title, children, newPage = false }: { title: string; children: React.ReactNode; newPage?: boolean }) => (
+    <View style={styles.section} break={newPage}>
         <Text style={styles.sectionTitle}>{title}</Text>
         {children}
     </View>
@@ -125,7 +125,7 @@ const CVDocument: React.FC<CVDocumentProps> = ({ t, lang }) => {
                     {profile.skillGroups.map((g) => (
                         <Text key={g.en} style={styles.skillLine}>
                             <Text style={styles.skillLabel}>{g[lang]}: </Text>
-                            <Text style={styles.paragraph}>{g.items.join(', ')}</Text>
+                            <Text style={styles.paragraph}>{skillItems(g, lang).join(', ')}</Text>
                         </Text>
                     ))}
                 </Section>
@@ -146,7 +146,7 @@ const CVDocument: React.FC<CVDocumentProps> = ({ t, lang }) => {
                     })}
                 </Section>
 
-                <Section title={t.achievements}>
+                <Section title={t.achievements} newPage>
                     {t.notablePoints.map((p) => {
                         const refs = p.links ? p.links.map((l) => l.url) : p.link ? [p.link] : [];
                         return (
