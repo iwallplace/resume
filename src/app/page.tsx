@@ -14,6 +14,7 @@ import {
     buildCvJson,
     buildCvMarkdown,
     buildPersonJsonLd,
+    skillItems,
     type Lang,
 } from '../data/cv';
 
@@ -181,7 +182,7 @@ export default function CVPage() {
                             {profile.skillGroups.map((group) => (
                                 <div key={group.en} className="skill-row">
                                     <dt>{group[lang]}</dt>
-                                    <dd>{group.items.join(', ')}</dd>
+                                    <dd>{skillItems(group, lang).join(', ')}</dd>
                                 </div>
                             ))}
                         </dl>

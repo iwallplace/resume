@@ -1,6 +1,6 @@
 {
   "name": "Ahmet Mersin — CV",
-  "description": "Machine-readable CV / agent card for Ahmet Mersin, Technician & Cybersecurity Researcher.",
+  "description": "Machine-readable CV / agent card for Ahmet Mersin, Automation & AI Developer, Cybersecurity Researcher.",
   "url": "https://ahmetmersin.com/",
   "contact": "hestiases@gmail.com",
   "instructions": "Fetch /cv.json for the full structured CV (EN + TR). Every notable claim is paired with a verification source. A Markdown rendering is available at /llms.txt.",

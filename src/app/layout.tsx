@@ -4,7 +4,7 @@ import { Inter } from 'next/font/google'
 
 const inter = Inter({ subsets: ['latin', 'latin-ext'] })
 
-const DESCRIPTION = 'Technician & Cybersecurity Researcher — patent holder, bug bounty researcher (CVE-2017-17309). Machine-readable CV at /cv.json.';
+const DESCRIPTION = 'Automation & AI Developer, Cybersecurity Researcher — patent applicant, bug bounty researcher (CVE-2017-17309). Machine-readable CV at /cv.json.';
 
 export const metadata: Metadata = {
     metadataBase: new URL('https://ahmetmersin.com'),

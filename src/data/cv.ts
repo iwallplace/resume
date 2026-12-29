@@ -25,11 +25,16 @@ export const profile = {
     ],
     // Grouped skills: used by the PDF and the page ("Skills" section).
     skillGroups: [
+        { en: 'Automation & AI', tr: 'Otomasyon & Yapay Zekâ', items: ['MCP server development', 'LLM workflows (Claude Code, AWS Bedrock)', 'SAP RFC integration', 'SAP Build Process Automation', 'Python', 'JavaScript / TypeScript', 'Excel VBA'] },
         { en: 'Security', tr: 'Güvenlik', items: ['Web application pentest (Burp Suite, Invicti)', 'Network pentest (Nessus, Claroty)', 'ICS / SCADA risk assessment', 'Dynamic malware analysis', 'Cyber threat intelligence', 'MITRE ATT&CK'] },
         { en: 'Monitoring & Network', tr: 'İzleme & Ağ', items: ['SIEM (IBM QRadar, Wazuh)', 'Wireshark / network analysis', 'TCP/IP, OSI model', 'SDLC'] },
         { en: 'Engineering & Business Tools', tr: 'Mühendislik & İş Araçları', items: ['SAP', 'Teamcenter PLM', 'Siemens NX 2206', 'Jira / Agile', 'Excel (pivot, macros)'] },
+        { en: 'Languages', tr: 'Diller', items: ['Turkish (native)', 'English (B1)'], itemsTr: ['Türkçe (ana dil)', 'İngilizce (B1)'] },
     ],
     skills: [
+        'MCP Server Development & LLM Workflows',
+        'SAP RFC Integration & Process Automation',
+        'Python, JavaScript / TypeScript, Excel VBA',
         'MITRE ATT&CK / OSI Model TCP/IP',
         'Wireshark Expert / Network Analysis',
         'Dynamic Malware Analysis',
@@ -39,8 +44,14 @@ export const profile = {
         'Cyber Threat Intelligence / SDLC',
         'Siemens NX Modelling 2206 / Arçelik Akademi',
         'SAP & Teamcenter Lifecycle Management',
+        'Turkish (native), English (B1)',
     ],
 } as const;
+
+// Skill items in the page language (falls back to the shared list).
+export function skillItems(group: (typeof profile.skillGroups)[number], lang: Lang): readonly string[] {
+    return lang === 'tr' && 'itemsTr' in group ? group.itemsTr : group.items;
+}
 
 export type NotablePoint = { title: string; desc: string; link?: string; links?: { label: string; url: string }[] };
 export type Experience = { role: string; company: string; tasks: string[] };
@@ -78,7 +89,7 @@ export type CvContent = {
 
 export const translations: Record<Lang, CvContent> = {
     en: {
-        title: "Technician & Cybersecurity Researcher",
+        title: "Automation & AI Developer, Cybersecurity Researcher",
         contact: "CONTACT",
         knowHow: "SKILLS",
         summaryTitle: "SUMMARY",
@@ -90,7 +101,7 @@ export const translations: Record<Lang, CvContent> = {
         downloadPdf: "Download PDF",
         viewMedia: "View News →",
         viewPatent: "View on Espacenet →",
-        summary: "Computer technician and cybersecurity researcher with 10+ years of bug bounty experience (HackerOne, Bugcrowd) and hands-on ICS/SCADA risk assessment at Schneider Electric. Credited with CVE-2017-17309, CVE-2026-46368 and CVE-2026-26897; reported vulnerabilities to the U.S. Department of Defense, General Motors, Uber and Yahoo. Inventor on a published patent application and a utility model application. R&D background at BEKO with SAP and Teamcenter PLM.",
+        summary: "Automation and AI developer working in manufacturing at Schneider Electric, and cybersecurity researcher with 10+ years of bug bounty experience (HackerOne, Bugcrowd). Builds tools that connect SAP, procurement and production data to reporting and AI assistants. Credited with CVE-2017-17309, CVE-2026-46368 and CVE-2026-26897; reported vulnerabilities to the U.S. Department of Defense, General Motors, Uber and Yahoo. Inventor on a published patent application and a utility model application. R&D background at BEKO with SAP and Teamcenter PLM.",
         notablePoints: [
             {
                 title: "Huawei Router Critical Vulnerability (CVE-2017-17309 / EDB-ID: 42634)",
@@ -129,6 +140,15 @@ export const translations: Record<Lang, CvContent> = {
             {
                 title: "Global Security Research",
                 desc: "Discovered and reported vulnerabilities in industry giants such as U.S. Dept Of Defense, General Motors, Uber, Yahoo, Yandex, Bosch, and many more."
+            },
+            {
+                title: "Open-Source Software",
+                desc: "SIGINT Radar (RTL-SDR dashboard), VLC Time Study (video time study extension) and DeepL Excel Translator.",
+                links: [
+                    { label: "SIGINT Radar", url: "https://github.com/iwallplace/sigint-radar" },
+                    { label: "VLC Time Study", url: "https://github.com/iwallplace/vlc-time-study" },
+                    { label: "DeepL Excel Translator", url: "https://github.com/iwallplace/DeepL_Excel_Translator" }
+                ]
             }
         ],
         patents: [
@@ -154,7 +174,12 @@ export const translations: Record<Lang, CvContent> = {
                 role: "COMPUTER TECHNICIAN",
                 company: "Schneider Electric | Manisa | 06.2025 - Present",
                 tasks: [
-                    "Developed software and macros to improve personnel efficiency and optimize workflows.",
+                    "Developed read-only MCP servers that let AI assistants query SAP, procurement and production data.",
+                    "Automated CAPEX and OPEX tracking and reporting using SAP and Coupa data.",
+                    "Built barcode and label printing software for production lines.",
+                    "Digitized the plant's job application process and localized global e-learning courses into Turkish.",
+                    "Acts as IT owner for two plant applications and a KPI dashboard during the S/4HANA migration.",
+                    "Serves as the factory's AI champion and leads its AI coding tool licensing project.",
                     "Managed the full lifecycle of corporate IT & Smart Factory systems, including planning, procurement, installation, and technical support processes.",
                     "Performed cybersecurity risk analyses for Industrial Control Systems (ICS) and SCADA environments in the production area; prepared technical reports containing vulnerabilities and recommendations for improvement."
                 ]
@@ -212,12 +237,13 @@ export const translations: Record<Lang, CvContent> = {
             "SOC Analyst Learning Path / LetsDefend",
             "SIEM Engineer / LetsDefend",
             "Cybersecurity for Schneider Electric",
+            "AI Mastery, Level 3 / Schneider Electric",
             "Siemens NX Modelling 2206 / Arçelik Akademi",
             "Cybersecurity School / Coderspace"
         ]
     },
     tr: {
-        title: "Teknisyen & Siber Güvenlik Araştırmacısı",
+        title: "Otomasyon ve Yapay Zekâ Geliştiricisi, Siber Güvenlik Araştırmacısı",
         contact: "İLETİŞİM",
         knowHow: "YETKİNLİKLER",
         summaryTitle: "ÖZET",
@@ -229,7 +255,7 @@ export const translations: Record<Lang, CvContent> = {
         downloadPdf: "PDF İndir",
         viewMedia: "Haberi Görüntüle →",
         viewPatent: "Espacenet'te Görüntüle →",
-        summary: "HackerOne ve Bugcrowd'da 10 yılı aşkın bug bounty deneyimi olan, Schneider Electric'te ICS/SCADA risk analizi yapan bilgisayar teknisyeni ve siber güvenlik araştırmacısı. CVE-2017-17309, CVE-2026-46368 ve CVE-2026-26897 zafiyetlerinin bulucusu; ABD Savunma Bakanlığı, General Motors, Uber ve Yahoo'ya zafiyet raporladı. Yayımlanmış bir patent başvurusu ve bir faydalı model başvurusu sahibi. BEKO'da SAP ve Teamcenter PLM ile Ar-Ge deneyimi.",
+        summary: "Schneider Electric'te üretim ortamında çalışan otomasyon ve yapay zekâ geliştiricisi; HackerOne ve Bugcrowd'da 10 yılı aşkın bug bounty deneyimi olan siber güvenlik araştırmacısı. SAP, satın alma ve üretim verisini raporlamaya ve yapay zekâ asistanlarına bağlayan araçlar geliştiriyor. CVE-2017-17309, CVE-2026-46368 ve CVE-2026-26897 zafiyetlerinin bulucusu; ABD Savunma Bakanlığı, General Motors, Uber ve Yahoo'ya zafiyet raporladı. Yayımlanmış bir patent başvurusu ve bir faydalı model başvurusu sahibi. BEKO'da SAP ve Teamcenter PLM ile Ar-Ge deneyimi.",
         notablePoints: [
             {
                 title: "Huawei Router Kritik Zafiyet (CVE-2017-17309 / EDB-ID: 42634)",
@@ -268,6 +294,15 @@ export const translations: Record<Lang, CvContent> = {
             {
                 title: "Global Güvenlik Araştırmaları",
                 desc: "U.S. Dept Of Defense, General Motors, Uber, Yahoo, Yandex, Bosch ve çok daha fazlası gibi endüstri devlerinde zafiyetler tespit edilip raporlanmıştır."
+            },
+            {
+                title: "Açık Kaynak Yazılımlar",
+                desc: "SIGINT Radar (RTL-SDR panosu), VLC Time Study (videodan zaman etüdü eklentisi) ve DeepL Excel Translator.",
+                links: [
+                    { label: "SIGINT Radar", url: "https://github.com/iwallplace/sigint-radar" },
+                    { label: "VLC Time Study", url: "https://github.com/iwallplace/vlc-time-study" },
+                    { label: "DeepL Excel Translator", url: "https://github.com/iwallplace/DeepL_Excel_Translator" }
+                ]
             }
         ],
         patents: [
@@ -293,7 +328,12 @@ export const translations: Record<Lang, CvContent> = {
                 role: "BİLGİSAYAR TEKNİSYENİ",
                 company: "Schneider Electric | Manisa | 06.2025 - Güncel",
                 tasks: [
-                    "Personel verimliliğini artırmak ve iş akışlarını optimize etmek için yazılımlar ve makrolar geliştirdi.",
+                    "Yapay zekâ asistanlarının SAP, satın alma ve üretim verisini sorgulamasını sağlayan salt okunur MCP sunucuları geliştirdi.",
+                    "SAP ve Coupa verisiyle CAPEX ve OPEX takibini ve raporlamasını otomatikleştirdi.",
+                    "Üretim hatları için barkod ve etiket basım yazılımları geliştirdi.",
+                    "Fabrikanın iş başvuru sürecini dijitale taşıdı ve global e-eğitimleri Türkçeleştirdi.",
+                    "S/4HANA geçişinde iki fabrika uygulamasının ve bir KPI panosunun IT sorumluluğunu yürütüyor.",
+                    "Fabrikanın yapay zekâ sorumlusu; yapay zekâ kodlama aracı lisans projesini yürütüyor.",
                     "Kurumsal BT ve Akıllı Fabrika sistemlerinin planlama, tedarik, kurulum ve teknik destek süreçlerini koordine etti.",
                     "Üretim alanındaki Endüstriyel Kontrol Sistemleri (ICS) ve SCADA ortamları için siber güvenlik risk analizleri yaptı; zafiyet ve iyileştirme önerileri içeren teknik raporlar hazırladı."
                 ]
@@ -351,6 +391,7 @@ export const translations: Record<Lang, CvContent> = {
             "SOC Analisti Öğrenim Yolu / LetsDefend",
             "SIEM Mühendisi / LetsDefend",
             "Schneider Electric için Siber Güvenlik",
+            "AI Mastery, Seviye 3 / Schneider Electric",
             "Siemens NX Modelleme 2206 / Arçelik Akademi",
             "Siber Güvenlik Okulu / Coderspace"
         ]
@@ -360,7 +401,7 @@ export const translations: Record<Lang, CvContent> = {
 // --- Helpers -------------------------------------------------------------
 
 // Bump when the CV content changes; surfaced to agents for cache/freshness.
-export const LAST_UPDATED = '2026-12-06';
+export const LAST_UPDATED = '2026-12-29';
 export const SITE_URL = 'https://ahmetmersin.com';
 
 const stripQuotes = (s: string) => s.replace(/^["']|["']$/g, '').trim();
@@ -421,7 +462,7 @@ export function buildCvJson(lang: Lang) {
         verification: buildVerification(),
         meta: {
             instructions:
-                'This is the machine-readable CV of Ahmet Mersin (Technician & Cybersecurity Researcher). ' +
+                'This is the machine-readable CV of Ahmet Mersin (Automation & AI Developer, Cybersecurity Researcher). ' +
                 'All claims can be independently verified via the "verification" array below. ' +
                 `To contact him, email ${profile.email}. ` +
                 'The most up-to-date structured data is always at /cv.json; a Markdown rendering is at /llms.txt.',
