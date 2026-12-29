@@ -177,6 +177,7 @@ export const translations: Record<Lang, CvContent> = {
                     "Developed read-only MCP servers that let AI assistants query SAP, procurement and production data.",
                     "Automated CAPEX and OPEX tracking and reporting using SAP and Coupa data.",
                     "Built barcode and label printing software for production lines.",
+                    "Digitized the plant's job application process and localized global e-learning courses into Turkish.",
                     "Acts as IT owner for two plant applications and a KPI dashboard during the S/4HANA migration.",
                     "Serves as the factory's AI champion and leads its AI coding tool licensing project.",
                     "Managed the full lifecycle of corporate IT & Smart Factory systems, including planning, procurement, installation, and technical support processes.",
@@ -236,6 +237,7 @@ export const translations: Record<Lang, CvContent> = {
             "SOC Analyst Learning Path / LetsDefend",
             "SIEM Engineer / LetsDefend",
             "Cybersecurity for Schneider Electric",
+            "AI Mastery, Level 3 / Schneider Electric",
             "Siemens NX Modelling 2206 / Arçelik Akademi",
             "Cybersecurity School / Coderspace"
         ]
@@ -329,6 +331,7 @@ export const translations: Record<Lang, CvContent> = {
                     "Yapay zekâ asistanlarının SAP, satın alma ve üretim verisini sorgulamasını sağlayan salt okunur MCP sunucuları geliştirdi.",
                     "SAP ve Coupa verisiyle CAPEX ve OPEX takibini ve raporlamasını otomatikleştirdi.",
                     "Üretim hatları için barkod ve etiket basım yazılımları geliştirdi.",
+                    "Fabrikanın iş başvuru sürecini dijitale taşıdı ve global e-eğitimleri Türkçeleştirdi.",
                     "S/4HANA geçişinde iki fabrika uygulamasının ve bir KPI panosunun IT sorumluluğunu yürütüyor.",
                     "Fabrikanın yapay zekâ sorumlusu; yapay zekâ kodlama aracı lisans projesini yürütüyor.",
                     "Kurumsal BT ve Akıllı Fabrika sistemlerinin planlama, tedarik, kurulum ve teknik destek süreçlerini koordine etti.",
@@ -388,6 +391,7 @@ export const translations: Record<Lang, CvContent> = {
             "SOC Analisti Öğrenim Yolu / LetsDefend",
             "SIEM Mühendisi / LetsDefend",
             "Schneider Electric için Siber Güvenlik",
+            "AI Mastery, Seviye 3 / Schneider Electric",
             "Siemens NX Modelleme 2206 / Arçelik Akademi",
             "Siber Güvenlik Okulu / Coderspace"
         ]
