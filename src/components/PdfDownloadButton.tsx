@@ -13,8 +13,7 @@ export default function PdfDownloadButton({ t, lang, label }: { t: CvContent; la
         <PDFDownloadLink
             document={<CVDocument t={t} lang={lang} />}
             fileName={`Ahmet_Mersin_CV_${lang.toUpperCase()}.pdf`}
-            className="mode-btn"
-            style={{ textDecoration: 'none' }}
+            className="nav-cta"
         >
             {({ loading }) => (loading ? '...' : label)}
         </PDFDownloadLink>
