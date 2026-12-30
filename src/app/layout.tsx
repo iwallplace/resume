@@ -2,7 +2,7 @@ import './globals.css'
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 
-const inter = Inter({ subsets: ['latin', 'latin-ext'] })
+const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-inter' })
 
 const DESCRIPTION = 'Automation & AI Developer, Cybersecurity Researcher — patent applicant, bug bounty researcher (CVE-2017-17309). Machine-readable CV at /cv.json.';
 
@@ -40,7 +40,7 @@ export default function RootLayout({
 }) {
     return (
         <html lang="en">
-            <body className={inter.className}>{children}</body>
+            <body className={`${inter.className} ${inter.variable}`}>{children}</body>
         </html>
     )
 }

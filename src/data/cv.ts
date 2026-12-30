@@ -31,6 +31,11 @@ export const profile = {
         { en: 'Engineering & Business Tools', tr: 'Mühendislik & İş Araçları', items: ['SAP', 'Teamcenter PLM', 'Siemens NX 2206', 'Jira / Agile', 'Excel (pivot, macros)'] },
         { en: 'Languages', tr: 'Diller', items: ['Turkish (native)', 'English (B1)'], itemsTr: ['Türkçe (ana dil)', 'İngilizce (B1)'] },
     ],
+    // Organizations named in "Global Security Research"; shown as a text strip on the page.
+    reportedTo: {
+        en: ['U.S. Dept. of Defense', 'General Motors', 'Uber', 'Yahoo', 'Yandex', 'Bosch'],
+        tr: ['ABD Savunma Bakanlığı', 'General Motors', 'Uber', 'Yahoo', 'Yandex', 'Bosch'],
+    },
     skills: [
         'MCP Server Development & LLM Workflows',
         'SAP RFC Integration & Process Automation',
@@ -53,7 +58,8 @@ export function skillItems(group: (typeof profile.skillGroups)[number], lang: La
     return lang === 'tr' && 'itemsTr' in group ? group.itemsTr : group.items;
 }
 
-export type NotablePoint = { title: string; desc: string; link?: string; links?: { label: string; url: string }[] };
+// `tile` is the short text on the web page's black tile; points without one are listed as plain rows.
+export type NotablePoint = { title: string; desc: string; tile?: string; link?: string; links?: { label: string; url: string }[] };
 export type Experience = { role: string; company: string; tasks: string[] };
 export type Education = { school: string; degree: string; dates: string };
 export type Patent = {
@@ -105,11 +111,13 @@ export const translations: Record<Lang, CvContent> = {
         notablePoints: [
             {
                 title: "Huawei Router Critical Vulnerability (CVE-2017-17309 / EDB-ID: 42634)",
+                tile: "CVE-2017-17309",
                 desc: "Discovered and reported a critical security vulnerability in Huawei HG255s routers.",
                 link: "https://www.huawei.com/en/psirt/security-notices/2017/huawei-sn-20170911-01-hg255s-en"
             },
             {
                 title: "OpenWrt Root Command Injection (CVE-2026-46368)",
+                tile: "CVE-2026-46368",
                 desc: "Discovered a root command injection (CWE-77, CVSS 8.8 High) in OpenWrt's luci-app-https-dns-proxy: shell metacharacters in the setInitAction ubus RPC 'name' parameter allow arbitrary command execution as root. Published on Exploit-DB (EDB-52521).",
                 links: [
                     { label: "CVE Record", url: "https://www.cve.org/CVERecord?id=CVE-2026-46368" },
@@ -119,6 +127,7 @@ export const translations: Record<Lang, CvContent> = {
             },
             {
                 title: "EcoOnline EHS Android Deep Link Bypass (CVE-2026-26897)",
+                tile: "CVE-2026-26897",
                 desc: "Discovered a deep link validation bypass (CWE-939) in the EcoOnline EHS Android app (com.airsweb.v10): crafted ehs-app:// links were rewritten to https:// and loaded into the app's WebView without its host allow-list check, rendering attacker-controlled content inside the trusted app (phishing). Vendor-acknowledged; fixed in version 0.2.500.",
                 links: [
                     { label: "CVE Record", url: "https://www.cve.org/CVERecord?id=CVE-2026-26897" },
@@ -127,6 +136,7 @@ export const translations: Record<Lang, CvContent> = {
             },
             {
                 title: "Dutch Central Bank (DNB)",
+                tile: "DNB",
                 desc: "Received official reference postmail for vulnerability discovery.",
                 links: [
                     { label: "DNB Document", url: "/dnb-reference-letter.pdf" }
@@ -134,11 +144,13 @@ export const translations: Record<Lang, CvContent> = {
             },
             {
                 title: "Hürriyet Media - Vulnerability Hunter",
+                tile: "Hürriyet",
                 desc: 'Featured in national media for discovering security vulnerabilities.',
                 link: "https://www.hurriyet.com.tr/ekonomi/acik-avcisi-20-yasindaki-mersin-dunya-devlerinin-guvenlik-aciklarini-ortaya-cikardi-41109630"
             },
             {
                 title: "Global Security Research",
+                tile: "Bug Bounty",
                 desc: "Discovered and reported vulnerabilities in industry giants such as U.S. Dept Of Defense, General Motors, Uber, Yahoo, Yandex, Bosch, and many more."
             },
             {
@@ -259,11 +271,13 @@ export const translations: Record<Lang, CvContent> = {
         notablePoints: [
             {
                 title: "Huawei Router Kritik Zafiyet (CVE-2017-17309 / EDB-ID: 42634)",
+                tile: "CVE-2017-17309",
                 desc: "Huawei HG255s routerlarda kritik güvenlik zafiyeti tespit edilip raporlanmıştır.",
                 link: "https://www.huawei.com/en/psirt/security-notices/2017/huawei-sn-20170911-01-hg255s-en"
             },
             {
                 title: "OpenWrt Root Komut Enjeksiyonu (CVE-2026-46368)",
+                tile: "CVE-2026-46368",
                 desc: "OpenWrt'nin luci-app-https-dns-proxy bileşeninde root yetkisiyle komut enjeksiyonu (CWE-77, CVSS 8.8 Yüksek) tespit edilmiştir: setInitAction ubus RPC 'name' parametresine shell metakarakterleri enjekte ederek root olarak rastgele komut çalıştırılabiliyordu. Exploit-DB'de yayınlandı (EDB-52521).",
                 links: [
                     { label: "CVE Kaydı", url: "https://www.cve.org/CVERecord?id=CVE-2026-46368" },
@@ -273,6 +287,7 @@ export const translations: Record<Lang, CvContent> = {
             },
             {
                 title: "EcoOnline EHS Android Deep Link Doğrulama Atlatma (CVE-2026-26897)",
+                tile: "CVE-2026-26897",
                 desc: "EcoOnline EHS Android uygulamasında (com.airsweb.v10) deep link doğrulama atlatma zafiyeti (CWE-939) tespit edilmiştir: özel hazırlanmış ehs-app:// bağlantıları https:// adresine çevrilip uygulamanın host izin listesi kontrolü yapılmadan WebView'a yükleniyor, saldırganın içeriği güvenilir uygulamanın içinde gösterilebiliyordu (oltalama). Üretici tarafından kabul edildi; 0.2.500 sürümünde giderildi.",
                 links: [
                     { label: "CVE Kaydı", url: "https://www.cve.org/CVERecord?id=CVE-2026-26897" },
@@ -281,6 +296,7 @@ export const translations: Record<Lang, CvContent> = {
             },
             {
                 title: "Hollanda Merkez Bankası (DNB)",
+                tile: "DNB",
                 desc: "Zafiyet keşfi için resmi referans mektubu almıştır.",
                 links: [
                     { label: "DNB Belgesi", url: "/dnb-reference-letter.pdf" }
@@ -288,11 +304,13 @@ export const translations: Record<Lang, CvContent> = {
             },
             {
                 title: "Hürriyet Gazetesi - Açık Avcısı",
+                tile: "Hürriyet",
                 desc: 'Güvenlik açığı keşifleriyle ulusal medyada yer almıştır.',
                 link: "https://www.hurriyet.com.tr/ekonomi/acik-avcisi-20-yasindaki-mersin-dunya-devlerinin-guvenlik-aciklarini-ortaya-cikardi-41109630"
             },
             {
                 title: "Global Güvenlik Araştırmaları",
+                tile: "Bug Bounty",
                 desc: "U.S. Dept Of Defense, General Motors, Uber, Yahoo, Yandex, Bosch ve çok daha fazlası gibi endüstri devlerinde zafiyetler tespit edilip raporlanmıştır."
             },
             {

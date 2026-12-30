@@ -6,7 +6,7 @@ This is a modern, interactive CV website built with [Next.js](https://nextjs.org
 
 -   **Dynamic Content:** Switch seamlessly between English and Turkish.
 -   **ATS-friendly PDF Export:** Generate a single-column, text-based PDF (no photo, sidebar, icons or tables; standard headings; plain-text contact line) directly from the browser using `@react-pdf/renderer`.
--   **Single-column page:** The web page follows the same top-to-bottom order (Summary → Skills → Experience → Achievements → Patents → Education → Certifications); printing it hides the photo and controls.
+-   **Page layout:** Black opening (name, bio, portrait, project shelf) followed by a white section with research, experience, patents, skills, education and certifications. All text comes from `src/data/cv.ts`; printing the page gives a plain single-column document.
 -   **Responsive Design:** optimized for all devices (Mobile, Tablet, Desktop).
 -   **Cybersecurity Focus:** Tailored layout to highlight skills, certifications (Mitre ATT&CK, Wireshark, etc.), and professional experience.
 
